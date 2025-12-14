@@ -1,0 +1,153 @@
+<ion-content class="ion-padding">
+  <div class="register-container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title class="ion-text-center">
+          <ion-icon name="person-add-outline" size="large"></ion-icon>
+          <h1>Registrati</h1>
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+          <!-- Username -->
+          <ion-item [class.ion-invalid]="usernameControl.invalid && usernameControl.touched">
+            <ion-input
+              label="Username"
+              labelPlacement="floating"
+              type="text"
+              formControlName="username"
+              placeholder="Il tuo username"
+              autocomplete="username"
+              errorText="Username obbligatorio (min 3 caratteri)"
+            >
+              <ion-icon name="person-outline" slot="start"></ion-icon>
+            </ion-input>
+          </ion-item>
+          @if (usernameControl.invalid && usernameControl.touched) {
+            <ion-text color="danger" class="error-text">
+              <small>
+                @if (usernameControl.errors?.['required']) {
+                  Username obbligatorio
+                }
+                @if (usernameControl.errors?.['minlength']) {
+                  Minimo 3 caratteri
+                }
+              </small>
+            </ion-text>
+          }
+
+          <!-- Email -->
+          <ion-item [class.ion-invalid]="emailControl.invalid && emailControl.touched" class="ion-margin-top">
+            <ion-input
+              label="Email"
+              labelPlacement="floating"
+              type="email"
+              formControlName="email"
+              placeholder="esempio@email.com"
+              autocomplete="email"
+              errorText="Email obbligatoria e valida"
+            >
+              <ion-icon name="mail-outline" slot="start"></ion-icon>
+            </ion-input>
+          </ion-item>
+          @if (emailControl.invalid && emailControl.touched) {
+            <ion-text color="danger" class="error-text">
+              <small>
+                @if (emailControl.errors?.['required']) {
+                  Email obbligatoria
+                }
+                @if (emailControl.errors?.['email']) {
+                  Email non valida
+                }
+              </small>
+            </ion-text>
+          }
+
+          <!-- Password -->
+          <ion-item [class.ion-invalid]="passwordControl.invalid && passwordControl.touched" class="ion-margin-top">
+            <ion-input
+              label="Password"
+              labelPlacement="floating"
+              type="password"
+              formControlName="password"
+              placeholder="Minimo 6 caratteri"
+              autocomplete="new-password"
+              errorText="Password obbligatoria (min 6 caratteri)"
+            >
+              <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+            </ion-input>
+          </ion-item>
+          @if (passwordControl.invalid && passwordControl.touched) {
+            <ion-text color="danger" class="error-text">
+              <small>
+                @if (passwordControl.errors?.['required']) {
+                  Password obbligatoria
+                }
+                @if (passwordControl.errors?.['minlength']) {
+                  Minimo 6 caratteri
+                }
+              </small>
+            </ion-text>
+          }
+
+          <!-- Confirm Password -->
+          <ion-item [class.ion-invalid]="(confirmPasswordControl.invalid || registerForm.errors?.['passwordMismatch']) && confirmPasswordControl.touched" class="ion-margin-top">
+            <ion-input
+              label="Conferma Password"
+              labelPlacement="floating"
+              type="password"
+              formControlName="confirmPassword"
+              placeholder="Ripeti la password"
+              autocomplete="new-password"
+              errorText="Le password devono coincidere"
+            >
+              <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+            </ion-input>
+          </ion-item>
+          @if ((confirmPasswordControl.invalid || registerForm.errors?.['passwordMismatch']) && confirmPasswordControl.touched) {
+            <ion-text color="danger" class="error-text">
+              <small>
+                @if (confirmPasswordControl.errors?.['required']) {
+                  Conferma password obbligatoria
+                }
+                @if (registerForm.errors?.['passwordMismatch']) {
+                  Le password non coincidono
+                }
+              </small>
+            </ion-text>
+          }
+
+          <!-- Error Message -->
+          @if (errorMessage()) {
+            <ion-text color="danger" class="ion-margin-top">
+              <p class="ion-text-center"><strong>{{ errorMessage() }}</strong></p>
+            </ion-text>
+          }
+
+          <!-- Register Button -->
+          <ion-button
+            expand="block"
+            type="submit"
+            class="ion-margin-top"
+            [disabled]="registerForm.invalid || isLoading()"
+          >
+            @if (isLoading()) {
+              <ion-spinner name="crescent"></ion-spinner>
+            } @else {
+              Registrati
+            }
+          </ion-button>
+
+          <!-- Login Link -->
+          <div class="ion-text-center ion-margin-top">
+            <p>
+              Hai già un account?
+              <a routerLink="/auth/login">Accedi</a>
+            </p>
+          </div>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

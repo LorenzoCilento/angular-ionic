@@ -1,0 +1,53 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Impostazioni</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Impostazioni</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-list>
+    <ion-item>
+      <ion-icon name="notifications-outline" slot="start"></ion-icon>
+      <ion-label>Notifiche</ion-label>
+      <ion-toggle 
+        [checked]="notificationsEnabled" 
+        (ionChange)="onNotificationsToggle($event)"
+      ></ion-toggle>
+    </ion-item>
+
+    <ion-item>
+      <ion-icon name="moon-outline" slot="start"></ion-icon>
+      <ion-label>Modalità Scura</ion-label>
+      <ion-toggle 
+        [checked]="darkModeEnabled" 
+        (ionChange)="onDarkModeToggle($event)"
+      ></ion-toggle>
+    </ion-item>
+
+    <ion-item button detail>
+      <ion-icon name="help-circle-outline" slot="start"></ion-icon>
+      <ion-label>Aiuto & Supporto</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <div class="ion-padding">
+    <ion-button 
+      expand="block" 
+      color="danger" 
+      (click)="confirmLogout()"
+    >
+      <ion-icon name="log-out-outline" slot="start"></ion-icon>
+      Logout
+    </ion-button>
+  </div>
+
+  <div class="app-info ion-text-center ion-padding">
+    <p class="ion-text-muted">Versione 1.0.0</p>
+  </div>
+</ion-content>
